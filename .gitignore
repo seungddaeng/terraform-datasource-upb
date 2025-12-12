@@ -1,0 +1,25 @@
+# Carpetas de Terraform
+.terraform/
+.terraform.lock.hcl
+
+# Archivos de estado
+terraform.tfstate
+terraform.tfstate.*
+crash.log
+crash.*.log
+
+# Planes de terraform
+tfplan
+*.tfplan
+
+# Variables sensibles (si algún día las usas)
+*.tfvars
+*.tfvars.json
+
+# Archivos de sistema / editor
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
