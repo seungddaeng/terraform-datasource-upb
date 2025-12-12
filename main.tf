@@ -1,8 +1,4 @@
-#############################################
-# Terraform Data Sources + EC2 en AWS
-#############################################
 
-# 1. Obtener la VPC existente por nombre (tag Name = "main-vpc")
 data "aws_vpc" "selected" {
   filter {
     name   = "tag:Name"
@@ -10,7 +6,6 @@ data "aws_vpc" "selected" {
   }
 }
 
-# 2. Obtener las subnets de esa VPC
 data "aws_subnets" "selected" {
   filter {
     name   = "vpc-id"
@@ -18,7 +13,6 @@ data "aws_subnets" "selected" {
   }
 }
 
-# 3. Obtener el último AMI Amazon Linux 2023 (x86_64)
 data "aws_ami" "amazon_linux" {
   most_recent = true
 
@@ -30,7 +24,6 @@ data "aws_ami" "amazon_linux" {
   owners = ["amazon"]
 }
 
-# 4. Security Group para permitir HTTP (80) desde internet
 resource "aws_security_group" "web_sg" {
   name        = "tf-datasource-web-sg"
   description = "Allow HTTP inbound traffic"
@@ -55,7 +48,6 @@ resource "aws_security_group" "web_sg" {
   }
 }
 
-# 5. Crear EC2 usando los data sources
 resource "aws_instance" "web" {
   ami                         = data.aws_ami.amazon_linux.id
   instance_type               = "t2.micro"
